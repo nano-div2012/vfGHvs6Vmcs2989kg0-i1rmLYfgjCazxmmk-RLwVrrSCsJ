@@ -1,6 +1,6 @@
 {
-  "appName": "Web App",
-  "packageName": "com.example.webapp",
+  "appName": "CatsBlox",
+  "packageName": "com.web2apk.catsblox7j98",
   "orientation": "auto",
-  "permissions": ["internet", "network_state"]
+  "permissions": []
 }

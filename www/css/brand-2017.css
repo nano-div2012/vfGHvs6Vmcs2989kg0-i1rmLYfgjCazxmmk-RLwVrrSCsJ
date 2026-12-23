@@ -1,0 +1,117 @@
+#mobile-app-prompt {
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgb(0 0 0 / 68%);
+}
+.mobile-app-prompt-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(420px, 100%);
+  max-height: calc(100vh - 36px);
+  overflow: auto;
+  padding: 12px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 16px 48px rgb(0 0 0 / 38%);
+}
+.mobile-app-prompt-card img {
+  display: block;
+  width: min(100%, 300px);
+  max-height: calc(100vh - 112px);
+  object-fit: contain;
+}
+.mobile-app-prompt-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 1;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  color: #444;
+  background: rgb(255 255 255 / 90%);
+  font-size: 23px;
+  line-height: 1;
+}
+.mobile-app-prompt-continue {
+  width: min(300px, 100%);
+  margin-top: 10px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 4px;
+  color: #fff;
+  background: #00a2ff;
+  font-weight: 600;
+}
+#mobile-app-prompt { padding: 0; background: #000; }
+.mobile-app-prompt-card {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 0;
+  background: #000;
+  box-shadow: none;
+}
+.mobile-app-prompt-card .mobile-app-splash {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  pointer-events: none;
+}
+.mobile-app-prompt-card .mobile-app-icon {
+  position: absolute;
+  z-index: 2;
+  width: auto;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  border-radius: 22%;
+  pointer-events: none;
+}
+.mobile-app-platform {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  color: #303030;
+  background: #fff;
+  font: 300 clamp(14px, 1.65vw, 22px) Arial, sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.mobile-app-browser-hit {
+  position: absolute;
+  z-index: 4;
+  padding: 0;
+  border: 0;
+  color: transparent;
+  background: transparent;
+  cursor: pointer;
+}
+.mobile-app-launch-hit {
+  position: absolute;
+  z-index: 4;
+  display: block;
+  text-decoration: none;
+}
+.mobile-app-launch-hit:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.mobile-app-browser-hit:focus-visible {
+  outline: 2px solid transparent;
+}

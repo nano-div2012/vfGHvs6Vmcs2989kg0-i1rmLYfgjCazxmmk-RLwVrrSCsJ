@@ -1,0 +1,56 @@
+.avatar-worn-preview {
+  margin: 12px 0 4px;
+  padding-top: 10px;
+  border-top: 1px solid #e3e3e3;
+}
+.avatar-thumbnail.slots-visible.r6-rendering,
+.avatar-thumbnail.slots-visible.r15-rendering {
+  left: -37px;
+}
+#avatar-r6-render {
+  display: block;
+  cursor: grab;
+  touch-action: pan-y;
+}
+#avatar-r6-render:active {
+  cursor: grabbing;
+}
+.avatar-worn-preview h5 {
+  margin: 0 0 8px;
+  color: #757575;
+  font-size: 14px;
+}
+.avatar-worn-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 34px;
+}
+.avatar-worn-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 3px 6px 3px 3px;
+  border: 1px solid #e3e3e3;
+  border-radius: 3px;
+  color: #191919;
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.avatar-worn-item:hover,
+.avatar-worn-item:focus-visible {
+  border-color: #00a2ff;
+}
+.avatar-worn-item img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  background: #f2f2f2;
+}
+.avatar-worn-empty {
+  align-self: center;
+  color: #757575;
+  font-size: 12px;
+}

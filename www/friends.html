@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<!--[if IE 8]><html class="ie8" ng-app="robloxApp"><![endif]-->
+<!--[if gt IE 8]><!-->
+<html>
+<!--<![endif]-->
+<head><script src="offline-account.js"></script>
+    <title>Friends - ROBLOX</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,requiresActiveX=true" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="ROBLOX Corporation" />
+    <link rel="icon" type="image/vnd.microsoft.icon" href="favicon.ico" />
+    <link rel="stylesheet" href="css/leanbase.css" />
+    <link rel="stylesheet" href="css/friends_page.css" />
+    <link rel="stylesheet" href="css/chat.css" />
+    <link rel="stylesheet" href="css/rplus.css" />
+    <link rel="stylesheet" href="css/brand-2017.css" />
+</head>
+<body id="rbx-body" class="" data-internal-page-name="Friends">
+
+<div id="wrap" class="wrap no-gutter-ads logged-in" data-gutter-ads-enabled="false">
+
+<div id="header" class="navbar-fixed-top rbx-header" role="navigation">
+    <div class="container-fluid">
+        <div class="rbx-navbar-header">
+            <div data-behavior="nav-notification" class="rbx-nav-collapse" id="rbx-nav-collapse-btn" onselectstart="return false;">
+                <span class="icon-nav-menu"></span>
+            </div>
+            <div class="navbar-header">
+                <a class="navbar-brand" href="index.html">
+                    <span class="icon-logo"></span>
+                    <span class="icon-logo-r"></span>
+                </a>
+            </div>
+        </div>
+        <ul class="nav rbx-navbar hidden-xs hidden-sm col-md-4 col-lg-3">
+            <li><a class="nav-menu-title" href="games.html">Games</a></li>
+            <li><a class="nav-menu-title" href="catalog.html">Catalog</a></li>
+            <li><a class="nav-menu-title" href="games.html?sort=top-earning">Develop</a></li>
+            <li><a class="buy-robux nav-menu-title" href="index.html#forums">Forums</a></li>
+        </ul>
+        <div id="navbar-universal-search" class="navbar-left rbx-navbar-search col-xs-5 col-sm-6 col-md-3" data-behavior="univeral-search" role="search">
+            <div class="input-group">
+                <input id="navbar-search-input" class="form-control input-field" type="text" placeholder="Search" maxlength="120" autocomplete="off" />
+                <div class="input-group-btn">
+                    <button id="navbar-search-btn" class="input-addon-btn" type="submit">
+                        <span class="icon-nav-search"></span>
+                    </button>
+                </div>
+            </div>
+            <ul data-toggle="dropdown-menu" class="dropdown-menu" id="navbar-search-dropdown" role="menu">
+                <li class="rbx-navbar-search-option selected">
+                    <a class="rbx-navbar-search-anchor" data-search-target="games" href="games.html">Search "<span class="rbx-navbar-search-string"></span>" in Games</a>
+                </li>
+                <li class="rbx-navbar-search-option">
+                    <a class="rbx-navbar-search-anchor" data-search-target="catalog" href="catalog.html">Search "<span class="rbx-navbar-search-string"></span>" in Catalog</a>
+                </li>
+                <li class="rbx-navbar-search-option">
+                    <a class="rbx-navbar-search-anchor" data-search-target="people" href="friends.html">Search "<span class="rbx-navbar-search-string"></span>" in People</a>
+                </li>
+                <li class="rbx-navbar-search-option">
+                    <a class="rbx-navbar-search-anchor" data-search-target="groups" href="groups.html">Search "<span class="rbx-navbar-search-string"></span>" in Groups</a>
+                </li>
+                <li class="rbx-navbar-search-option">
+                    <a class="rbx-navbar-search-anchor" data-search-target="library" href="inventory.html">Search "<span class="rbx-navbar-search-string"></span>" in Library</a>
+                </li>
+            </ul>
+        </div>
+        <div class="navbar-right rbx-navbar-right col-xs-4 col-sm-3">
+            <ul class="nav navbar-right rbx-navbar-icon-group">
+                <li class="navbar-icon-item" id="rplus-header-item" hidden>
+                    <a class="rbx-menu-item" href="admin.html" title="ROBLOX Admin Panel">
+                        <span class="rplus-icon-32x32"></span>
+                    </a>
+                </li>
+                <li class="navbar-icon-item">
+                    <a class="rbx-menu-item" id="btn-popover-setting" href="#settings">
+                        <span class="icon-nav-settings" id="nav-settings"></span>
+                        <span class="notification-red nav-setting-highlight">1</span>
+                    </a>
+                    <div class="popover bottom" id="popover-setting" role="tooltip">
+                        <div class="arrow"></div>
+                        <div class="popover-content">
+                            <ul class="dropdown-menu" role="menu">
+                                <li>
+                                    <a class="rbx-menu-item" href="#settings">
+                                        Settings
+                                        <span class="notification-red nav-setting-highlight">1</span>
+                                    </a>
+                                </li>
+                                <li><a class="rbx-menu-item" href="#help">Help</a></li>
+                                <li><a class="rbx-menu-item" href="index.html">Logout</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+                <li class="navbar-icon-item">
+                    <a id="nav-robux-icon" class="rbx-menu-item" href="#robux">
+                        <span class="icon-nav-robux" id="nav-robux"></span>
+                        <span class="rbx-text-navbar-right" id="nav-robux-amount">123</span>
+                    </a>
+                    <div class="popover bottom" id="popover-robux" role="tooltip">
+                        <div class="arrow"></div>
+                        <div class="popover-content">
+                            <ul class="dropdown-menu" role="menu">
+                                <li><a href="catalog.html" id="nav-robux-balance" class="rbx-menu-item">123 ROBUX</a></li>
+                                <li><a href="#buy-robux" data-action="buy-robux" class="rbx-menu-item">Buy ROBUX</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+                <li class="navbar-icon-item">
+                    <a class="rbx-menu-item" href="messages.html" title="Notification Stream">
+                        <span class="icon-nav-notification-stream"></span>
+                    </a>
+                </li>
+                <li class="rbx-navbar-right-search" data-toggle="toggle-search">
+                    <a class="rbx-menu-icon rbx-menu-item" href="#search">
+                        <span class="icon-nav-search-white"></span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <ul class="nav rbx-navbar hidden-md hidden-lg col-xs-12">
+            <li><a class="nav-menu-title" href="games.html">Games</a></li>
+            <li><a class="nav-menu-title" href="catalog.html">Catalog</a></li>
+            <li><a class="nav-menu-title" href="games.html?sort=top-earning">Develop</a></li>
+            <li><a class="buy-robux nav-menu-title" href="index.html#forums">Forums</a></li>
+        </ul>
+    </div>
+</div>
+
+<!-- LEFT NAV MENU -->
+<div id="navigation" class="rbx-left-col" data-behavior="left-col">
+    <ul>
+        <li class="text-lead"><a class="text-overflow" href="index.html">username</a></li>
+        <li class="rbx-divider"></li>
+    </ul>
+    <div class="rbx-scrollbar" data-toggle="scrollbar" onselectstart="return false;">
+        <ul>
+            <li><a href="index.html" id="nav-home"><span class="icon-nav-home"></span><span>Home</span></a></li>
+            <li><a href="profile.html" id="nav-profile"><span class="icon-nav-profile"></span><span>Profile</span></a></li>
+            <li><a href="messages.html" id="nav-message"><span class="icon-nav-message"></span><span>Messages</span></a></li>
+            <li><a href="friends.html" id="nav-friends"><span class="icon-nav-friends"></span><span>Friends</span></a></li>
+            <li><a href="avatar.html" id="nav-character"><span class="icon-nav-charactercustomizer"></span><span>Avatar</span></a></li>
+            <li><a href="inventory.html" id="nav-inventory"><span class="icon-nav-inventory"></span><span>Inventory</span></a></li>
+            <li><a href="catalog.html?cat=Collectibles" id="nav-trade"><span class="icon-nav-trade"></span><span>Trade</span></a></li>
+            <li><a href="groups.html" id="nav-group"><span class="icon-nav-group"></span><span>Groups</span></a></li>
+            <li><a href="index.html#forum" id="nav-forum"><span class="icon-nav-forum"></span><span>Forum</span></a></li>
+            <li><a href="index.html#blog" id="nav-blog"><span class="icon-nav-blog"></span><span>Blog</span></a></li>
+            <li><a href="catalog.html" id="nav-shop"><span class="icon-nav-shop"></span><span>Shop</span></a></li>
+            <li><a href="admin.html" id="nav-rplus" hidden><span class="rplus-icon"></span><span>Control Panel</span></a></li>
+            <li class="rbx-upgrade-now">
+                <a href="#upgrade" data-action="buy-robux" class="btn-secondary-md" id="upgrade-now-button">Upgrade Now</a>
+            </li>
+            <li class="font-bold small">Events</li>
+            <li class="rbx-nav-sponsor" ng-non-bindable>
+                <a class="menu-item" href="games.html?sort=featured" title="Imagination">
+                    <img src="images/Thumbnails/event_imagination.png" alt="Imagination" />
+                </a>
+            </li>
+            <li class="rbx-nav-sponsor" ng-non-bindable>
+                <a class="menu-item" href="games.html?sort=featured" title="Voltron: Legendary Defender">
+                    <img src="images/Thumbnails/event_voltron.png" alt="Voltron: Legendary Defender" />
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<div class="container-main">
+    <div class="content">
+
+<div class="row page-content">
+    <h1 class="friends-title" id="friends-page-title">My Friends</h1>
+    <div id="friends-search-banner" style="display:none;margin:0 0 10px 0;"></div>
+    <div class="rbx-tabs-horizontal">
+        <ul id="horizontal-tabs" class="nav nav-tabs" role="tablist">
+            <li id="friends" class="rbx-tab active" data-ftab="friends" style="width:25%;">
+                <a class="rbx-tab-heading"><span class="text-lead">Friends</span></a>
+            </li>
+            <li id="following" class="rbx-tab" data-ftab="following" style="width:25%;">
+                <a class="rbx-tab-heading"><span class="text-lead">Following</span></a>
+            </li>
+            <li id="followers" class="rbx-tab" data-ftab="followers" style="width:25%;">
+                <a class="rbx-tab-heading"><span class="text-lead">Followers</span></a>
+            </li>
+            <li id="requests" class="rbx-tab" data-ftab="requests" style="width:25%;">
+                <a class="rbx-tab-heading"><span class="text-lead" id="friends-req-tab-label">Requests</span></a>
+            </li>
+        </ul>
+        <div class="friends-content">
+            <h3 class="friends-subtitle" id="friends-subtitle">Friends (10)</h3>
+            <button id="friends-ignore-all" type="button" class="btn-fixed-width btn-control-xs ignore-button" style="display:none;">Ignore All</button>
+            <span class="tooltip-container" id="friends-tooltip" title="Friends are established when two Robloxians mutually agree to friendship.">
+                <span class="icon-moreinfo"></span>
+            </span>
+            <div class="tab-content rbx-tab-content">
+                <div id="friends-empty-msg" class="section-content-off" style="display:none;">No users to display in this tab.</div>
+                <ul class="hlist avatar-cards" id="friends-cards-grid"></ul>
+            </div>
+        </div>
+        <div class="pager-holder">
+            <ul class="pager" id="friends-pager">
+                <li class="pager-prev disabled" id="friends-prev"><a><span class="icon-left"></span></a></li>
+                <li class="pager-cur"><span id="friends-cur-page">1</span></li>
+                <li class="pager-total"><span class="fixed-spacing">of</span><span id="friends-total-pages">1</span></li>
+                <li class="pager-next disabled" id="friends-next"><a><span class="icon-right"></span></a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+    </div>
+</div>
+
+<footer class="container-footer">
+    <div class="footer">
+        <ul class="row footer-links">
+            <li class="col-4 col-xs-1 footer-link"><a href="#about" class="text-footer-nav">About Us</a></li>
+            <li class="col-4 col-xs-1 footer-link"><a href="#jobs" class="text-footer-nav">Jobs</a></li>
+            <li class="col-4 col-xs-1 footer-link"><a href="#blog" class="text-footer-nav">Blog</a></li>
+            <li class="col-4 col-xs-1 footer-link"><a href="#parents" class="text-footer-nav">Parents</a></li>
+            <li class="col-4 col-xs-1 footer-link"><a href="#help" class="text-footer-nav">Help</a></li>
+            <li class="col-4 col-xs-1 footer-link"><a href="#terms" class="text-footer-nav">Terms</a></li>
+            <li class="col-4 col-xs-1 footer-link"><a href="#privacy" class="text-footer-nav privacy">Privacy</a></li>
+        </ul>
+        <p class="text-footer footer-note">©2017 ROBLOX Corporation</p>
+    </div>
+</footer>
+
+</div>
+
+<div id="chat-container" class="chat chat-container collapsed">
+    <div id="chat-main" class="chat-main">
+        <div id="chat-header" class="chat-windows-header chat-header">
+            <div class="chat-header-label" id="chat-toggle-btn">
+                <span class="font-bold chat-header-title">Chat &amp; Party</span>
+            </div>
+            <div class="chat-header-action">
+                <span id="chat-group-create" class="icon-chat-group-create" style="display:none;" title="Add at least 2 people to create chat group"></span>
+            </div>
+        </div>
+        <div id="chat-body" class="chat-body" style="display:none;">
+            <div class="chat-search">
+                <input type="text" placeholder="Search for friends" class="form-control input-field chat-search-input" />
+            </div>
+            <div id="chat-friend-list" class="rbx-scrollbar chat-friend-list">
+                <ul id="chat-friends" class="vlist">
+                    <li class="chat-friend">
+                        <div class="chat-friend-container" style="padding:8px 12px; display:flex; align-items:center; gap:10px;">
+                            <div class="avatar avatar-headshot-xs" style="width:36px; height:36px;"><img src="images/Thumbnails/friend_1.png" class="avatar-card-image" alt="username" /></div>
+                            <div><div class="text-name" style="font-size:14px;">username</div><div class="xsmall"><a href="game.html?id=default" style="color:#02b757;">Playing game name</a></div></div>
+                        </div>
+                    </li>
+                    <li class="chat-friend">
+                        <div class="chat-friend-container" style="padding:8px 12px; display:flex; align-items:center; gap:10px;">
+                            <div class="avatar avatar-headshot-xs" style="width:36px; height:36px;"><img src="images/Thumbnails/friend_2.png" class="avatar-card-image" alt="username" /></div>
+                            <div><div class="text-name" style="font-size:14px;">username</div><div class="xsmall"><a href="game.html?id=189707" style="color:#02b757;">Playing Natural Disaster Survival</a></div></div>
+                        </div>
+                    </li>
+                    <li class="chat-friend">
+                        <div class="chat-friend-container" style="padding:8px 12px; display:flex; align-items:center; gap:10px;">
+                            <div class="avatar avatar-headshot-xs" style="width:36px; height:36px;"><img src="images/Thumbnails/friend_6.png" class="avatar-card-image" alt="username" /></div>
+                            <div><div class="text-name" style="font-size:14px;">username</div><div class="xsmall" style="color:#00A2FF;">Online</div></div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/site.js"></script>
+<script src="js/archive-pages.js"></script>
+</body>
+</html>

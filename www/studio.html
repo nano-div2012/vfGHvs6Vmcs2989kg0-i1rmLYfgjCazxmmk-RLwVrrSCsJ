@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head><script src="offline-account.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Woahsim Studio</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="studio-gui.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"}}
+  </script>
+</head>
+<body>
+  <svg class="studio-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="tool-select" viewBox="0 0 32 32"><path d="M5 3v24l7-7 5 9 4-2-5-9h10z" fill="currentColor"/></symbol>
+    <symbol id="tool-move" viewBox="0 0 32 32"><path d="M16 2v28M2 16h28M16 2l-4 5m4-5 4 5M16 30l-4-5m4 5 4-5M2 16l5-4m-5 4 5 4m23-4-5-4m5 4-5 4"/></symbol>
+    <symbol id="tool-scale" viewBox="0 0 32 32"><rect x="5" y="11" width="16" height="16"/><path d="M17 5h10v10M27 5 14 18"/></symbol>
+    <symbol id="tool-rotate" viewBox="0 0 32 32"><path d="M26 8a12 12 0 1 1-7-4M25 2v8h-8"/></symbol>
+    <symbol id="tool-part" viewBox="0 0 32 32"><path d="m16 2 13 7v14l-13 7L3 23V9z" fill="currentColor" stroke="none"/><path d="m3 9 13 7 13-7M16 16v14" stroke="#7b9ed6"/></symbol>
+    <symbol id="tool-anchor" viewBox="0 0 32 32"><circle cx="16" cy="6" r="3"/><path d="M16 9v18M7 19a9 9 0 0 0 18 0M4 19h6m12 0h6M12 27h8"/></symbol>
+    <symbol id="tool-snap" viewBox="0 0 32 32"><path d="M7 5v13a9 9 0 0 0 18 0V5h-6v13a3 3 0 0 1-6 0V5zM7 10h6m6 0h6"/></symbol>
+    <symbol id="tool-ai" viewBox="0 0 32 32"><path d="M16 2 19 12 29 16 19 20 16 30 13 20 3 16 13 12zM25 2v8M21 6h8"/></symbol>
+    <symbol id="tool-terrain" viewBox="0 0 32 32"><path d="M2 24 9 13l5 5 7-11 9 17zM2 27h28"/></symbol>
+    <symbol id="tool-play" viewBox="0 0 32 32"><path d="M8 3v26l21-13z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="tool-stop" viewBox="0 0 32 32"><rect x="5" y="5" width="22" height="22" fill="currentColor" stroke="none"/></symbol>
+  </svg>
+  <div class="studio-app">
+    <div class="studio-menu-bar">
+      <button id="file-toggle" class="menu-tab" type="button" aria-haspopup="menu" aria-expanded="false">FILES</button>
+      <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 2h8l4 4v12H4zM12 2v5h4"/></svg></span>
+      <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7 5 3 9l4 4M3 9h9a5 5 0 0 1 0 10"/></svg></span>
+      <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m13 5 4 4-4 4m4-4H8a5 5 0 0 0 0 10"/></svg></span>
+      <span class="menu-tab active">HOME</span>
+      <span class="studio-title">Woahsim Studio</span>
+      <a class="studio-close" href="./index.html" aria-label="Close Studio and return home">×</a>
+    </div>
+    <div id="file-menu" class="file-menu" role="menu" hidden>
+      <button type="button" role="menuitem" data-file="new"><span>New</span><kbd>Ctrl+N</kbd></button>
+      <button type="button" role="menuitem" data-file="open"><span>Open...</span><kbd>Ctrl+O</kbd></button>
+      <button type="button" role="menuitem" data-file="auto-saved"><span>Auto Saved Games</span></button>
+      <button type="button" role="menuitem" data-file="rbxlx"><span>Import Roblox File</span></button>
+      <div class="file-separator"></div>
+      <button type="button" role="menuitem" data-file="save"><span>Save</span><kbd>Ctrl+S</kbd></button>
+      <button type="button" role="menuitem" data-file="save-as"><span>Save As...</span><kbd>Ctrl+Shift+S</kbd></button>
+      <div class="file-separator"></div>
+      <button type="button" role="menuitem" data-file="publish"><span>Publish To WOAHSIM As...</span></button>
+    </div>
+
+    <div class="studio-ribbon" aria-label="Studio tools">
+      <div class="ribbon-group tools-group">
+        <div class="ribbon-items">
+          <button type="button" class="ribbon-tool active" data-tool="select" aria-pressed="true"><svg><use href="#tool-select"/></svg><span>Select</span></button>
+          <button type="button" class="ribbon-tool" data-tool="move" aria-pressed="false"><svg><use href="#tool-move"/></svg><span>Move</span></button>
+          <button type="button" class="ribbon-tool" data-tool="scale" aria-pressed="false"><svg><use href="#tool-scale"/></svg><span>Scale</span></button>
+          <button type="button" class="ribbon-tool" data-tool="rotate" aria-pressed="false"><svg><use href="#tool-rotate"/></svg><span>Rotate</span></button>
+        </div>
+        <span class="ribbon-caption">Tools</span>
+      </div>
+      <div class="ribbon-group insert-group">
+        <div class="ribbon-items"><button id="add-part" type="button" class="ribbon-tool"><svg><use href="#tool-part"/></svg><span>Part</span></button><button id="add-part-shapes" type="button" class="ribbon-tool shape-menu-toggle" aria-label="Insert a shaped part" aria-haspopup="menu" aria-expanded="false">▾</button><button id="add-character" type="button" class="ribbon-tool"><svg><use href="#tool-part"/></svg><span>Character</span></button><button type="button" class="ribbon-tool" data-tool="terrain" aria-pressed="false"><svg><use href="#tool-terrain"/></svg><span>Terrain</span></button><button id="toolbox-toggle" type="button" class="ribbon-tool" aria-expanded="false" aria-controls="toolbox-panel"><span class="ribbon-glyph">▣</span><span>Toolbox</span></button></div>
+        <span class="ribbon-caption">Insert</span>
+      </div>
+      <div class="ribbon-group edit-group">
+        <div class="ribbon-items">
+          <button id="part-color" type="button" class="ribbon-tool color-tool" aria-label="Part Color" aria-haspopup="dialog" aria-expanded="false"><span class="color-icon" id="color-swatch"></span><span>Color</span></button>
+          <button id="anchor-part" type="button" class="ribbon-tool" aria-pressed="false"><svg><use href="#tool-anchor"/></svg><span>Anchor</span></button>
+          <button id="snap-to-parts" type="button" class="ribbon-tool snap-tool" aria-pressed="false" title="Snap scaled faces to nearby parts"><svg><use href="#tool-snap"/></svg><span>Snap Parts</span></button>
+          <button id="union-parts" type="button" class="ribbon-tool" title="Combine selected parts">▣<span>Union</span></button>
+          <button id="negate-parts" type="button" class="ribbon-tool" title="Make selected parts subtract from a union">▤<span>Negate</span></button>
+          <button id="separate-parts" type="button" class="ribbon-tool" title="Separate a union into its parts">◇<span>Separate</span></button>
+        </div>
+        <span class="ribbon-caption">Edit</span>
+      </div>
+      <div class="ribbon-group snap-group"><div class="ribbon-items snap-items"><label>Move<input id="move-snap" type="number" min="0" max="64" step="0.25" value="1" title="Move snap in studs; 0 disables snapping"></label><label>Rotate<input id="rotate-snap" type="number" min="0" max="180" step="1" value="15" title="Rotate snap in degrees; 0 disables snapping"></label></div><span class="ribbon-caption">Snap</span></div>
+      <div class="ribbon-group test-group">
+        <div class="ribbon-items">
+          <button id="play-studio" type="button" class="ribbon-tool play-tool"><svg><use href="#tool-play"/></svg><span>Play</span></button>
+          <button id="stop-studio" type="button" class="ribbon-tool stop-tool" disabled><svg><use href="#tool-stop"/></svg><span>Stop</span></button>
+        </div>
+        <span class="ribbon-caption">Test</span>
+      </div>
+      <div class="ribbon-group ai-group"><div class="ribbon-items"><button id="ai-builder-toggle" type="button" class="ribbon-tool ai-tool" aria-pressed="false"><svg><use href="#tool-ai"/></svg><span>AI Builder</span></button></div><span class="ribbon-caption">Build</span></div>
+      <div class="ribbon-group view-group"><div class="ribbon-items"><button id="output-toggle" type="button" class="ribbon-tool" aria-pressed="false"><span class="ribbon-glyph">≡</span><span>Output</span></button></div><span class="ribbon-caption">View</span></div>
+    </div>
+
+    <div class="studio-body">
+      <div class="studio-center">
+        <div class="document-tabs"><span id="document-tab">Game.txt</span><span class="document-close" aria-hidden="true">×</span></div>
+        <div id="viewport" class="studio-viewport">
+          <canvas id="studio-canvas" tabindex="0" aria-label="3D game editor; drag empty space to select parts, Ctrl-click for multiple parts, hold right mouse button to look around"></canvas>
+          <div id="selection-box" class="selection-box" hidden></div>
+          <div id="studio-gui-layer" class="lb-gui-layer"></div>
+          <section id="toolbox-panel" class="toolbox-panel" aria-label="Toolbox" hidden><div class="toolbox-head"><strong>Toolbox</strong><button id="toolbox-close" type="button" aria-label="Close Toolbox">×</button></div><button id="toolbox-sword" type="button" class="toolbox-item"><span class="toolbox-item-icon">⚔</span><span>Linked Sword</span><small>Add to StarterPack</small></button></section>
+          <iframe id="playtest-frame" title="Woahsim game playtest" allowfullscreen hidden></iframe>
+          <section id="script-editor" class="studio-code-editor" hidden>
+            <div class="studio-code-head"><strong id="script-editor-title">Script</strong><button id="script-editor-close" type="button" aria-label="Close script editor">×</button></div>
+            <div class="studio-code-options"><label>Coding system<select id="script-coding-mode"><option value="connectors">Blocks</option><option value="script">Scripting</option></select></label><label id="script-language-label">Language<select id="script-language"><option value="javascript">JavaScript</option><option value="luau">Luau</option></select></label></div>
+            <textarea id="script-source" spellcheck="false" aria-label="Script source"></textarea>
+            <div id="connector-editor" class="connector-editor" hidden><div id="connector-list"></div><button id="connector-add" type="button">+ Add event stack</button></div>
+            <div id="script-api-footer" class="studio-code-footer"><code>game.on</code> · <code>game.onClick</code> · <code>game.setPart</code> · <code>game.tweenPart</code> · <code>game.reparent</code> · <code>game.destroy</code> · <code>game.playSound</code> · <code>game.log</code></div>
+          </section>
+          <section id="ai-builder-panel" class="ai-builder-panel" hidden><div class="studio-code-head"><strong>AI Builder</strong><button id="ai-builder-close" type="button" aria-label="Close AI Builder">×</button></div><form id="ai-builder-form"><textarea id="ai-builder-prompt" maxlength="3000" placeholder="Describe the UI or game system you want…" aria-label="Describe what to build"></textarea><button id="ai-builder-generate" type="submit">Generate</button></form><div id="ai-builder-answer" class="ai-builder-answer" aria-live="polite"></div><button id="ai-builder-apply" type="button" hidden>Apply</button></section>
+          <div id="terrain-panel" class="terrain-panel" hidden>
+            <div class="terrain-panel-top"><strong>Terrain</strong><button id="terrain-close" type="button" aria-label="Close terrain editor">×</button></div>
+            <div class="terrain-modes" role="group" aria-label="Terrain brush mode">
+              <button type="button" data-terrain-mode="add" class="active" aria-pressed="true">Add</button>
+              <button type="button" data-terrain-mode="subtract" aria-pressed="false">Remove</button>
+              <button type="button" data-terrain-mode="paint" aria-pressed="false">Paint</button>
+            </div>
+            <label class="terrain-field">Material<select id="terrain-material">
+              <option value="grass">Grass</option><option value="ground">Ground</option><option value="rock">Rock</option><option value="sand">Sand</option>
+              <option value="slate">Slate</option><option value="concrete">Concrete</option><option value="brick">Brick</option><option value="woodplanks">Wood Planks</option>
+              <option value="glacier">Glacier</option><option value="snow">Snow</option><option value="sandstone">Sandstone</option><option value="mud">Mud</option>
+              <option value="basalt">Basalt</option><option value="crackedlava">Cracked Lava</option><option value="asphalt">Asphalt</option><option value="cobblestone">Cobblestone</option>
+              <option value="ice">Ice</option><option value="leafygrass">Leafy Grass</option><option value="salt">Salt</option><option value="limestone">Limestone</option>
+              <option value="pavement">Pavement</option><option value="water">Water</option>
+            </select></label>
+            <label class="terrain-field">Brush size <output id="terrain-size-value">1</output><input id="terrain-size" type="range" min="1" max="5" value="1"></label>
+            <div class="terrain-history"><button id="terrain-undo" type="button" disabled>↶ Undo</button><button id="terrain-redo" type="button" disabled>↷ Redo</button></div>
+          </div>
+        </div>
+        <section id="studio-output" class="studio-output" aria-label="Output" hidden><div class="studio-output-head"><strong>Output</strong><button id="output-clear" type="button">Clear</button><button id="output-close" type="button" aria-label="Close Output">×</button></div><div id="output-lines" class="output-lines" role="log" aria-live="polite"></div></section>
+      </div>
+      <aside class="studio-side">
+        <section class="side-panel explorer-panel" aria-label="Explorer">
+          <h2>Explorer</h2>
+          <input id="explorer-search" class="explorer-search" type="search" placeholder="Filter instances" aria-label="Filter Explorer instances">
+          <div class="workspace-row" id="workspace-row" data-parent-id="workspace"><span>▾ &nbsp;🌐&nbsp; Workspace</span><button class="explorer-add" type="button" data-insert-parent="workspace" aria-label="Insert into Workspace" title="Insert into Workspace">+</button></div>
+          <div id="explorer-parts" class="explorer-parts"></div>
+          <div id="insert-menu" class="insert-menu" hidden></div>
+        </section>
+        <section class="side-panel properties-panel" aria-label="Properties">
+          <h2>Properties</h2>
+          <div id="properties-empty" class="properties-empty">Select an instance</div>
+          <button id="delete-baseplate" class="delete-baseplate" type="button" hidden>Delete Baseplate</button>
+          <div id="model-properties" hidden><label class="property-row"><span>Name</span><input id="model-name" type="text" maxlength="60"></label><label id="character-anchor-row" class="property-row" hidden><span>Anchored</span><input id="character-anchor" type="checkbox"></label><div class="property-group">Scale model (studs)</div><label class="property-row"><span>Size X</span><input id="model-size-x" type="number" min="1" max="2000" step="1"></label><label class="property-row"><span>Size Y</span><input id="model-size-y" type="number" min="1" max="2000" step="1"></label><label class="property-row"><span>Size Z</span><input id="model-size-z" type="number" min="1" max="2000" step="1"></label><div class="model-actions"><button id="model-ungroup" type="button">Ungroup <kbd>Ctrl+U</kbd></button></div></div>
+          <div id="character-properties" hidden></div>
+          <div id="part-properties" hidden>
+            <label class="property-row"><span>Name</span><input id="prop-name" type="text" maxlength="60"></label>
+            <div class="property-group">Transform</div>
+            <label class="property-row"><span>Position X</span><input id="prop-x" type="number" step="1"></label>
+            <label class="property-row"><span>Position Y</span><input id="prop-y" type="number" step="1"></label>
+            <label class="property-row"><span>Position Z</span><input id="prop-z" type="number" step="1"></label>
+            <label class="property-row"><span>Size X</span><input id="prop-sx" type="number" step="1"></label>
+            <label class="property-row"><span>Size Y</span><input id="prop-sy" type="number" step="1"></label>
+            <label class="property-row"><span>Size Z</span><input id="prop-sz" type="number" step="1"></label>
+            <label class="property-row"><span>Rotation X</span><input id="prop-rx" type="number" step="1"></label>
+            <label class="property-row"><span>Rotation Y</span><input id="prop-ry" type="number" step="1"></label>
+            <label class="property-row"><span>Rotation Z</span><input id="prop-rz" type="number" step="1"></label>
+            <div class="property-group">Appearance</div>
+            <label class="property-row"><span>Decal Face</span><select id="prop-insert-face"><option>Front</option><option>Back</option><option>Left</option><option>Right</option><option>Top</option><option>Bottom</option></select></label>
+            <div class="property-row"><span>Color</span><button id="prop-color" type="button" class="property-color-button" aria-label="Part Color" aria-haspopup="dialog" aria-expanded="false"><span id="prop-color-swatch" class="property-color-swatch"></span><span>Choose color</span></button></div>
+            <label class="property-row"><span>Material</span><select id="prop-material"><option>Plastic</option><option>SmoothPlastic</option><option>Wood</option><option>WoodPlanks</option><option>Brick</option><option>Concrete</option><option>Metal</option><option>DiamondPlate</option><option>CorrodedMetal</option><option>Grass</option><option>Sand</option><option>Slate</option><option>Cobblestone</option><option>Pebble</option><option>Granite</option><option>Marble</option><option>Fabric</option><option>Ice</option><option>Aluminum</option><option>Neon</option></select></label>
+            <label class="property-row"><span>Anchored</span><input id="prop-anchor" type="checkbox"></label>
+            <label class="property-row"><span>Transparency</span><input id="prop-transparency" type="number" min="0" max="1" step="0.05"></label>
+          </div>
+          <div id="decal-properties" hidden>
+            <label class="property-row"><span>Name</span><input id="decal-name" type="text" maxlength="60"></label>
+            <label class="property-row"><span>Face</span><select id="decal-face"><option>Front</option><option>Back</option><option>Left</option><option>Right</option><option>Top</option><option>Bottom</option></select></label>
+            <label class="property-row"><span>Texture</span><input id="decal-texture" type="text" maxlength="80" spellcheck="false" placeholder="lrpblxassetid://…"></label>
+            <div class="decal-upload-row"><button id="decal-upload-button" type="button">Choose image…</button></div>
+          </div>
+          <div id="instance-properties" hidden>
+            <label class="property-row"><span>Name</span><input id="instance-name" type="text" maxlength="60"></label>
+            <div id="instance-add-script-row" class="instance-script-row" hidden><button id="gui-add-local-script" type="button">+ LocalScript</button><button id="gui-add-script" type="button">+ Script</button></div>
+            <div id="instance-tool-row" hidden><label class="property-row"><span>Show Item Icon</span><input id="tool-show-item-icon" type="checkbox"></label><label class="property-row"><span>Image</span><input id="tool-image" type="text" placeholder="lrpblxassetid://…" spellcheck="false"></label><div class="instance-script-row"><button id="tool-image-upload" type="button">Choose image…</button><button id="tool-grip-open" type="button">Edit Grip</button></div></div>
+            <label id="instance-click-distance-row" class="property-row" hidden><span>Click distance</span><input id="instance-click-distance" type="number" min="1" max="256" step="1"></label>
+            <div id="instance-enabled-row" class="property-row" hidden><span>Enabled</span><input id="instance-enabled" type="checkbox"></div>
+            <div id="instance-visible-row" class="property-row" hidden><span>Visible</span><input id="instance-visible" type="checkbox"></div>
+            <label id="instance-text-row" class="property-row" hidden><span>Text</span><input id="instance-text" type="text" maxlength="1000"></label>
+            <div id="instance-layout" hidden>
+              <div class="property-group">Layout (pixels)</div>
+              <label class="property-row"><span>Position X</span><input id="instance-x" type="number" min="0" max="2000" step="1"></label>
+              <label class="property-row"><span>Position Y</span><input id="instance-y" type="number" min="0" max="2000" step="1"></label>
+              <label class="property-row"><span>Width</span><input id="instance-width" type="number" min="1" max="2000" step="1"></label>
+              <label class="property-row"><span>Height</span><input id="instance-height" type="number" min="1" max="2000" step="1"></label>
+              <div class="property-group">Appearance</div>
+              <label class="property-row"><span>Background</span><input id="instance-backgroundColor" type="color"></label>
+              <label class="property-row"><span>Transparency</span><input id="instance-backgroundTransparency" type="number" min="0" max="1" step="0.1"></label>
+              <label class="property-row"><span>Outline</span><input id="instance-outlineWidth" type="number" min="0" max="20" step="1"></label>
+              <label class="property-row"><span>Outline color</span><input id="instance-outlineColor" type="color"></label>
+              <div id="instance-text-style" hidden>
+                <label class="property-row"><span>Text color</span><input id="instance-textColor" type="color"></label>
+                <label class="property-row"><span>Text size</span><input id="instance-textSize" type="number" min="6" max="96" step="1"></label>
+                <label class="property-row"><span>Font</span><select id="instance-font"><option>Arial</option><option>Source Sans Pro</option><option>Georgia</option><option>Courier New</option><option>Trebuchet MS</option><option>Verdana</option></select></label>
+              </div>
+              <label id="instance-image-row" class="property-row" hidden><span>Image</span><input id="instance-image" type="text" placeholder="lrpblxassetid://…"></label>
+              <div id="instance-image-upload-row" class="instance-script-row" hidden><button id="instance-image-upload" type="button">Choose image…</button></div>
+            </div>
+            <div id="instance-script-row" class="instance-script-row" hidden><button id="open-script-editor" type="button">Open Script Editor</button></div>
+            <div id="instance-sound-row" hidden>
+              <label class="property-row"><span>Sound ID</span><input id="instance-soundId" type="text" placeholder="lrpblxassetid://…" spellcheck="false"></label>
+              <div class="instance-script-row"><button id="instance-sound-upload" type="button">Choose audio…</button><button id="instance-sound-preview" type="button">Preview</button><button id="instance-sound-stop" type="button">Stop</button></div>
+              <label class="property-row"><span>Volume</span><input id="instance-sound-volume" type="number" min="0" max="1" step="0.05"></label>
+              <label class="property-row"><span>Max distance</span><input id="instance-sound-distance" type="number" min="5" max="1000" step="1"></label>
+              <label class="property-row"><span>Looped</span><input id="instance-sound-looped" type="checkbox"></label>
+              <label class="property-row"><span>Play on start</span><input id="instance-sound-playing" type="checkbox"></label>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+    <div class="studio-status"><span id="studio-message" role="status" aria-live="polite">Ready</span><span>Drag Select · Ctrl+click Add · Ctrl+A All · Right-drag Look · Delete Remove</span></div>
+  </div>
+  <div id="color-palette" class="color-palette" role="dialog" aria-label="Part colors" hidden><div id="color-palette-grid" class="color-palette-grid"></div></div>
+  <input id="open-file" type="file" accept=".txt,text/plain,application/json" hidden>
+  <input id="rbxlx-file" type="file" accept=".rbxl,.rbxm,.rbxlx,.rbxmx,application/octet-stream,application/xml,text/xml" hidden>
+  <input id="decal-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+  <input id="instance-image-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+  <input id="tool-image-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+  <input id="instance-sound-file" type="file" accept=".mp3,.wav,.ogg,audio/mpeg,audio/wav,audio/ogg" hidden>
+  <input id="character-clothing-file" type="file" accept="image/png" hidden>
+  <input id="character-face-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+  <dialog id="character-dialog" class="publish-dialog"><form id="character-form" method="dialog"><h2>Insert Character</h2><label>Username<input id="character-username" type="text" maxlength="60" autocomplete="off" placeholder="username" required></label><div class="publish-actions"><button id="character-cancel" type="button">Cancel</button><button type="submit">Insert</button></div></form></dialog>
+  <dialog id="rbxlx-dialog" class="rbxlx-dialog"><h2>Import Roblox File</h2><p id="rbxlx-status" role="status" aria-live="polite">Reading place…</p><pre id="rbxlx-report"></pre><div class="rbxlx-actions"><button id="rbxlx-close" type="button">Close</button></div></dialog>
+  <dialog id="publish-dialog" class="publish-dialog">
+    <form id="publish-form" method="dialog">
+      <h2>Publish To WOAHSIM As</h2>
+      <label>Game Name<input id="publish-name" type="text" maxlength="60" required></label>
+      <label>Description<textarea id="publish-description" maxlength="1000"></textarea></label>
+      <div class="publish-actions"><button type="button" id="publish-cancel">Cancel</button><button id="publish-submit" type="submit">Publish</button></div>
+    </form>
+  </dialog>
+  <dialog id="autosave-dialog" class="autosave-dialog" aria-labelledby="autosave-title">
+    <div class="autosave-dialog-head"><h2 id="autosave-title">Auto Saved Games</h2><button id="autosave-close" type="button" aria-label="Close auto saved games">×</button></div>
+    <div id="autosave-list" class="autosave-list"></div>
+  </dialog>
+  <dialog id="tool-grip-dialog" class="tool-grip-dialog" aria-label="Tool Grip Editor"><div class="tool-grip-head"><strong>Tool Grip Editor</strong><button id="tool-grip-close" type="button" aria-label="Close">×</button></div><div id="tool-grip-viewport"></div><div class="tool-grip-actions"><button id="tool-grip-move" type="button" class="active">Move</button><button id="tool-grip-rotate" type="button">Rotate</button><span id="tool-grip-values"></span><button id="tool-grip-cancel" type="button">Cancel</button><button id="tool-grip-save" type="button">Save</button></div><div id="tool-grip-size" class="tool-grip-size"><span>Handle size</span><label>X <input type="number" min="0.2" max="512" step="0.1"></label><label>Y <input type="number" min="0.2" max="512" step="0.1"></label><label>Z <input type="number" min="0.2" max="512" step="0.1"></label></div></dialog>
+  <script type="module" src="friend-presence.js"></script>
+  <script type="module" src="studio.js"></script>
+</body>
+</html>

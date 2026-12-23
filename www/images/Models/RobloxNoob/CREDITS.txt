@@ -1,0 +1,6 @@
+Roblox Noob model
+Author: vanyabro85
+Source: https://sketchfab.com/models/adbbe7953c1b4f678e1ee2f1033fcff1
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+Original model and textures were supplied by the project owner in uploads/roblox-noob.zip.
+The face decal is a rotated crop from the supplied base-color texture.

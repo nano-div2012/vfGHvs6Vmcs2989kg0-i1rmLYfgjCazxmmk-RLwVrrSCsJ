@@ -1,0 +1,4 @@
+.studio-ribbon{grid-template-columns:150px 305px 1fr auto}
+.brand img{width:128px;height:23px;object-fit:contain}
+@media(max-width:850px){.studio-ribbon{grid-template-columns:125px 1fr auto}}
+@media(max-width:620px){.studio-ribbon{grid-template-columns:116px 1fr}.studio-ribbon .brand{grid-row:1/4}}

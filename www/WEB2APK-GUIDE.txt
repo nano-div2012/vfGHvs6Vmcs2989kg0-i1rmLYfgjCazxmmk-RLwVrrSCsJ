@@ -1,0 +1,7 @@
+Brixtopia — Web2Apk
+
+Untuk membuat APK, masukkan URL HTTPS website Brixtopia yang sudah dipublikasikan ke Google Web2Apk. Jangan menjalankan ZIP dengan alamat file://; ZIP ini hanya salinan berkas untuk backup atau hosting.
+
+Di pengaturan Web2Apk/WebView, aktifkan JavaScript, DOM Storage/local storage, WebGL, hardware acceleration, dan akses internet. Gunakan Android System WebView/Chrome yang terbaru. Fitur game 3D dan multiplayer memerlukan perangkat yang mendukung WebGL serta koneksi internet.
+
+Jika WebView menampilkan pesan WebGL, perbarui Android System WebView dan aktifkan hardware acceleration pada konfigurasi APK. Hosting statis hasil ekstrak ZIP tidak menyediakan backend Websim/realtime, sehingga beberapa fitur akun dan multiplayer tidak berjalan tanpa server yang sesuai. Pastikan kamu memiliki hak untuk mendistribusikan aset di dalam ZIP.

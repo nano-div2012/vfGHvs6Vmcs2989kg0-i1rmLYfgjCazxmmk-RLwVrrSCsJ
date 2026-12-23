@@ -1,0 +1,242 @@
+
+/* Scoped ~/CSS/Base/CSS/StyleGuide.css & Roblox.css for #Body */
+#BodyWrapper { width: 100%; }
+#RepositionBody { margin: 0 auto; width: 990px; max-width: 100%; }
+#Body {
+    background-color: #fff;
+    padding: 10px;
+    width: 970px;
+    max-width: 100%;
+    margin: 0 auto;
+    box-sizing: content-box;
+    font-family: 'Source Sans Pro', Arial, Helvetica, sans-serif;
+    color: #343434;
+    font-size: 14px;
+    line-height: 1.428;
+}
+#Body:after { content: ""; display: table; clear: both; }
+#Body pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-family: 'Source Sans Pro', Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    color: #343434;
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+#Body h2 {
+    font-size: 30px;
+    font-weight: normal;
+    color: #343434;
+    letter-spacing: -1px;
+    margin: 0 0 8px 0;
+    padding: 0;
+    display: inline-block;
+}
+#Body a { color: #0055B3; text-decoration: none; }
+#Body a:hover { text-decoration: underline; }
+#Body .clear { clear: both; }
+#Body .StandardBox {
+    border: 1px solid #ccc;
+    background: #fff;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+#Body .divider-bottom { border-bottom: 1px solid #ccc; }
+#Body .divider-top { border-top: 1px solid #ccc; }
+#Body .btn-control,
+#Body .btn-control:active,
+#Body .btn-control:link,
+#Body .btn-control:visited {
+    border: 1px solid #777;
+    padding: 0 6px;
+    color: #191919 !important;
+    text-decoration: none;
+    background: linear-gradient(180deg, #fafafa 0%, #dcdcdc 100%);
+    text-align: center;
+    font-weight: normal;
+    cursor: pointer;
+    display: inline-block;
+    border-radius: 0;
+}
+#Body .btn-control:hover {
+    background: linear-gradient(180deg, #ffffff 0%, #cfcfcf 100%);
+    border-color: #555;
+    text-decoration: none;
+}
+#Body .btn-control.btn-control-small { height: 20px; line-height: 18px; font-size: 11px; }
+#Body .btn-control.btn-control-medium { height: 23px; line-height: 21px; font-size: 12px; }
+#Body .btn-control.btn-control-large { height: 27px; line-height: 25px; font-size: 13px; padding: 0 8px; }
+#Body .btn-large, #Body .btn-medium, #Body .btn-small {
+    margin: 0;
+    display: inline-block;
+    text-align: center;
+    font-weight: 600;
+    text-decoration: none;
+    border-width: 1px;
+    border-style: solid;
+    cursor: pointer;
+}
+#Body .btn-large { padding: 6px 13px; height: 39px; min-width: 70px; font-size: 20px; line-height: 25px; box-sizing: border-box; }
+#Body .btn-medium { padding: 2px 13px; height: 28px; min-width: 62px; font-size: 16px; line-height: 22px; box-sizing: border-box; }
+#Body .btn-primary {
+    border-color: #007001;
+    background: linear-gradient(180deg, #02b757 0%, #008800 100%);
+    color: #fff !important;
+}
+#Body .btn-primary:hover {
+    background: linear-gradient(180deg, #05c961 0%, #009c00 100%);
+    text-decoration: none;
+}
+#Body .btn-neutral {
+    border-color: #0852b7;
+    background: linear-gradient(180deg, #00A2FF 0%, #0074BD 100%);
+    color: #fff !important;
+}
+#Body .btn-disabled-primary {
+    border-color: #99c699;
+    background: #99c699;
+    color: #fff !important;
+    cursor: pointer;
+}
+#Body #GroupsPeopleContainer .tab {
+    float: left;
+    background-color: #D6D6D6;
+    padding: 7px 10px;
+    border: 1px solid #9e9e9e;
+    font-weight: bold;
+    font-size: 14px;
+    margin: 4px 2px 0 1px;
+    border-bottom-width: 0;
+    position: relative;
+    top: -1px;
+    color: #343434;
+    cursor: pointer;
+    user-select: none;
+}
+#Body #GroupsPeopleContainer .tab:hover { background-color: #e9e9e9; }
+#Body #GroupsPeopleContainer .tab.active {
+    background-color: #fff;
+    margin-top: 0;
+    padding: 9px 10px;
+    border-bottom: 0;
+    border-color: #ccc;
+    z-index: 1;
+    margin: 0 1px 0 0;
+    top: 1px;
+}
+#Body #GroupsPeople_Pane .tab-content {
+    top: -1px;
+    position: relative;
+    background-color: #fff;
+    border-top: 1px solid #CCC;
+    padding: 12px 8px;
+    min-height: 150px;
+}
+#Body #GroupsPeople_Pane .tab-content:after { content: ""; display: table; clear: both; }
+#Body .group-search-button {
+    border: 1px solid #777;
+    background: linear-gradient(180deg, #fafafa 0%, #dcdcdc 100%);
+    color: #191919;
+    height: 24px;
+    padding: 0 10px;
+    font-size: 12px;
+    cursor: pointer;
+    margin-left: 4px;
+}
+#Body .MembersDropDownList {
+    border: 1px solid #A7A7A7;
+    background: #fff;
+    color: #191919 !important;
+    height: 24px;
+    padding: 2px 6px;
+    font-size: 13px;
+}
+#Body .StatusView {
+    margin: 8px 0 10px 0;
+}
+#Body .StatusView .top {
+    width: 100%;
+    max-width: 430px;
+    background: #F6F8FA;
+    border: 1px solid #C4CCD4;
+    border-radius: 5px;
+    padding: 8px 10px;
+    font-size: 13px;
+    color: #191919;
+}
+#Body .StatusView .bottom {
+    background: none;
+    padding: 4px 2px 0 4px;
+    font-size: 12px;
+    color: #666;
+}
+#Body .StatusView .bottom .content {
+    position: static;
+    left: 0;
+}
+#Body .GroupPlace img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border: 1px solid #ddd;
+}
+#Body .GroupStoreItem {
+    float: left;
+    width: 112px;
+    margin: 6px 10px;
+    text-align: left;
+    font-size: 12px;
+}
+#Body .GroupStoreItem img {
+    width: 100px;
+    height: 100px;
+    border: 1px solid #ddd;
+    background: #fff;
+}
+#Body .GroupAllyCard {
+    float: left;
+    width: 112px;
+    margin: 8px 10px;
+    text-align: center;
+    font-size: 12px;
+}
+#Body .GroupAllyCard img {
+    width: 75px;
+    height: 75px;
+    border: 1px solid #ddd;
+    background: #fff;
+}
+@media (max-width: 1150px) {
+    #RepositionBody, #Body {
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    #Body #left-column { width: 150px; }
+    #Body #mid-column { width: calc(100% - 310px); min-width: 280px; box-sizing: border-box; }
+    #Body #right-column { width: 140px; }
+    #Body .GroupPanelContainer .right-col { width: calc(100% - 165px); }
+    #Body .RepeaterText { width: calc(100% - 140px); }
+    #Body .content .SearchKeyword { width: calc(100% - 90px); max-width: 350px; }
+}
+@media (max-width: 767px) {
+    #Body #left-column, #Body #mid-column, #Body #right-column {
+        float: none;
+        width: 100% !important;
+        margin: 0 0 12px 0;
+        min-height: 0;
+    }
+    #Body .GroupPanelContainer .left-col, #Body .GroupPanelContainer .right-col {
+        float: none;
+        width: 100%;
+        margin: 0 0 8px 0;
+    }
+}
+
+/* /CSS/Pages/Groups/Groups.css */
+.SkinnyRightArrow{cursor:pointer;background:url('data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7') no-repeat;width:12px;height:55px;display:inline-block;*display:inline;*zoom:1;position:absolute;top:11px;right:0;visibility:visible;}.SkinnyRightArrow:hover{background-position:0 -55px;}.SkinnyLeftArrow{cursor:pointer;background:url('data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7') no-repeat;width:12px;height:55px;display:inline-block;*display:inline;*zoom:1;position:absolute;top:11px;left:0;visibility:visible;}.SkinnyLeftArrow:hover{background-position:0 -55px;}#GroupsPeoplePane_Games .results-container,#GroupPlaces{margin:0 14px;height:140px;}#GroupsPeoplePane_Games .loading{width:100%;background:url('data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7') no-repeat center;height:120px;}.groupEmblemThumbnail{position:relative;top:-4px;cursor:pointer;}.groupEmblemThumbnail{margin:10px 8px;text-align:center;width:105px;overflow:hidden;}#GroupThumbnails{text-align:center;margin-bottom:10px;}#GroupTitle{float:left;margin-bottom:10px;}#GroupTitle div{color:darkgray;}.back-to-groups{margin:15px auto;padding-left:6px;}.Members_DropDown{text-align:right;margin-bottom:5px;}.Members_DropDown .ReportAbuse{margin-right:6px;}.Members_DropDown select{margin-right:5px;}.GroupMember{float:left;display:block;margin:12px 11px;}.GroupAdmin .GroupMember{float:left;text-align:center;max-width:100px;overflow:visible;margin:15px 5px;height:100px;}.MemberThumbnail .avatar{display:inline-block;}.GroupAdmin .GroupMember .RepeaterText{width:100%;}.GroupAdmin .GroupMember .member-name-container{overflow:hidden;text-align:left;}.GroupAdmin .item-separator{width:20px;float:left;}.GroupsPage .GroupMember{margin:12px 14px;}.GroupMember .OnlineStatus{position:absolute;padding:2px;}.GroupMembers{width:100%;}.GroupMembers tr{padding-bottom:10px;}.GroupMembers td{padding:0 5px 10px 5px;text-align:center;}.GroupWallPostText{width:375px;height:53px;float:left;}.GroupDescriptionEdit{overflow:auto;padding:0;margin:0;margin-left:10px;width:500px;height:250px;float:right;border:1px solid #ccc;}.RolesAllPermissions{min-width:118px;}.CreateNewGroup{padding-bottom:10px;margin-bottom:10px;display:block;text-align:center;cursor:pointer;}.CreateNewGroupError{color:Red;}.GroupAdminMenu{width:150px;display:inline-block;vertical-align:top;height:500px;}#content{margin-left:25px;display:inline-block;}.GroupAdminContent{float:left;width:100%;}.GroupAdminSubsection{margin:20px 0;}.GroupAdminSubsection h2{margin-bottom:15px;}#left-column,#mid-column,#right-column{float:left;position:relative;min-height:650px;;}#left-column .StandardBox,#mid-column .StandardBox,#right-column .StandardBox{background:url('data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7') top repeat-x white;}#left-column .StandardBox a,#mid-column .StandardBox a,#right-column .StandardBox a{color:#095fb5;}#left-column .StandardBox .ReportAbuse .AbuseButton a,#mid-column .StandardBox .ReportAbuse .AbuseButton a,#right-column .StandardBox .ReportAbuse .AbuseButton a{color:Red;}#left-column{width:160px;margin:0;}#right-column{width:160px;}#mid-column{width:630px;margin:0 10px;}#mid-column .FooterPager{clear:both;text-align:center;margin:0;padding-top:10px;*padding:0;}#mid-column .FooterPager input{width:30px;}#mid-column .FooterPager span{display:inline-block;}#mid-column .FooterPager span span,#mid-column .FooterPager span a{display:inline-block;width:12px;height:12px;}#mid-column .FooterPager span span,#mid-column .FooterPager span a,#mid-column .FooterPager span div{float:left;}#mid-column .FooterPager span a:hover{background-color:#fff;text-decoration:none;}#mid-column .FooterPager input{text-align:center;}#mid-column .FooterPager div.paging_pagenums_container{display:inline;float:none;}#mid-column .FooterPager .paging_wrapper{margin:0 5px;position:relative;top:2px;*top:0;*margin-left:17px;}#mid-column .FooterPager .paging_wrapper input,#mid-column .FooterPager .paging_wrapper span,#mid-column .FooterPager .paging_wrapper div,#mid-column .FooterPager .paging_wrapper{height:11px;line-height:1em;}#mid-column.GroupsPage{width:800px;margin:0 10px 0 0;}#mid-column .ReportAbuse{text-align:right;}#left-column .StandardBox{overflow:hidden;float:left;text-align:center;width:100%;background:#E8E8E8;}#GroupThumbnails{overflow:hidden;margin:0;width:100%;position:relative;}.GroupListItemContainer{clear:left;padding:5px 0 5px 14px;}.GroupListItemContainer a{display:block;}.GroupListItemContainer:hover,.GroupListItemContainer.selected:hover{background-color:#fff;cursor:pointer;}.GroupListItemContainer.selected{background:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAAKCAYAAACXDi8zAAAANklEQVR4nGNgwAdMTEz+o4sx4ZJkQuYgS6JIIEtiSMAksUqcOXOGEUPizJkzjBhGwQSxugYGAMCPEOAyA6DUAAAAAElFTkSuQmCC') 4px center no-repeat;}.selected .GroupListName{font-weight:bold;}.GroupListImageContainer,.GroupListName{float:left;font-size:11px;}.GroupListName a,.GroupListName a:hover,.GroupListName a:visited{color:#000;text-decoration:none;}.GroupListImageContainer img{background-color:#fff;border:1px solid #fff;}.GroupListName{overflow:hidden;width:90px;height:32px;text-align:left;position:relative;padding:12px 6px;}#CreateGroupBtn{width:120px;position:relative;*left:0;margin:5px 0 10px 0;}.GroupPanelContainer{overflow:hidden;padding:10px;margin-bottom:15px;}.GroupPanelContainer .left-col{width:150px;float:left;margin-right:5px;overflow:hidden;}.GroupPanelContainer .left-col div{text-align:left;}.GroupPanelContainer .right-col{float:left;width:450px;}.GroupPanelContainer .right-col p{overflow:hidden;}.GroupPanelContainer .StatusView div.top{overflow:hidden;}.GroupsPage .GroupPanelContainer .right-col{margin-left:35px;width:575px;}.GroupOwner{color:gray;width:100%;text-align:center;margin-top:10px;}.MyRank{width:100%;font-size:14px;color:Gray;margin-top:10px;}.MyRank span{color:#000;}.AdvertiseGroup{margin-top:10px;}#GroupRoleSetsMembersPane .loading{display:none;height:69px;width:100%;background:url('data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7') no-repeat center;*float:left;}#GroupsPeopleContainer{margin-bottom:20px;}.GroupWallPostBtn{padding:3px 6px;position:relative;top:32px;left:5px;}.GroupControlsBox{border:1px solid #ccc;background-color:#efefef;margin-bottom:10px;}.GroupControlsBox div{margin:6px 0;text-align:center;}#SearchControls{height:28px;clear:both;display:block;background:#efefef;border:1px solid #ccc;margin:0 0 15px 0;position:relative;padding:2px 0;}#SearchControls .content{text-align:center;}.content .SearchKeyword{width:350px;}#SearchControls .label{font-weight:bold;width:200px;font-size:16px;position:relative;top:1px;margin-right:7px;}.ClaimOwnershipPanel{border:2px solid black;padding:2px;margin-bottom:10px;}.GroupListContainer{padding:0;}.JoinGroupDiv{margin-top:10px;}.AlreadyRequestedInvite{margin-top:10px;}.RepeaterImage{width:120px;overflow:hidden;float:left;vertical-align:top;margin:5px;}.RepeaterImage img{clear:both;}.RepeaterText{width:450px;float:left;vertical-align:top;margin:5px;}.GroupsPage .RepeaterText{width:610px;}.GroupWall_PostContainer{overflow:hidden;width:100%;margin-bottom:5px;min-height:78px;}.GroupWallPane{padding-bottom:10px;position:relative;overflow:hidden;}.GroupWallPane .AlternatingItemTemplateEven{background-color:#fff;clear:both;padding:10px;}.GroupWallPane .AlternatingItemTemplateOdd{background-color:#F2F2F2;clear:both;padding:10px;}.GroupWallPane .loading{display:none;position:absolute;top:0;height:100%;width:100%;}.GroupWallPane .loading .content{position:absolute;top:0;height:100%;width:100%;background:url('data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7') no-repeat center;z-index:1;}.GroupWallPane .loading .background{position:absolute;top:0;height:100%;width:100%;background:#fff;}.GroupControlsBox input,.GroupControlsBox button{width:125px;}.InsideBoxHeader{margin-left:14px;font-size:18px;font-weight:bold;display:block;clear:both;padding:3px;margin-bottom:5px;}.StatusView .top{background:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAT0AAAB4CAYAAACAeSX2AAACCklEQVR4nO3XoW4CQRRA0bd8TNWqBsnnIwlqFT9DVdMFT5tyz1EzkxFP3eQt8+R82e7PbwD/1em4Lvv7w+V82e6f68fvTgTwQtft9hC+w/dB8IB39Ll+PGywhxnBA97bPnyL4AEV1+32s94CFIgekCJ6QIroASmiB6SIHpAiekCK6AEpogekiB6QInpAiugBKaIHpIgekCJ6QIroASmiB6SIHpAiekCK6AEpogekiB6QInpAiugBKaIHpIgekCJ6QIroASmiB6SIHpAiekCK6AEpogekiB6QInpAiugBKaIHpIgekCJ6QIroASmiB6SIHpAiekCK6AEpogekiB6QInpAiugBKaIHpIgekCJ6QIroASmiB6SIHpAiekCK6AEpogekiB6QInpAiugBKaIHpIgekCJ6QIroASmiB6SIHpAiekCK6AEpogekiB6QInpAiugBKaIHpIgekCJ6QIroASmiB6SIHpAiekCK6AEpogekiB6QInpAiugBKaIHpIgekCJ6QIroASmiB6SIHpAiekCK6AEpogekiB6QInpAiugBKaIHpIgekCJ6QIroASmiB6SIHpAiekCK6AEpogekiB6QInpAiugBKaIHpIgekCJ6QMrhdFyX63b76zkAXuq63eZ0XJfDzIzwAe/sO3gzu/VW+IB3tA/ezMzy/OF82e6/OxLA6+yDNzPzBRrZOIIXwAqRAAAAAElFTkSuQmCC') no-repeat;padding:5px;width:317px;}.StatusView .bottom{background:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAT0AAAAWCAYAAACyh0vcAAAAjUlEQVR4nO3ZoQ6DMBSG0QvPM4nc4yObqao9yLJgQKFBjFtg5yS1rfvyJ+0iIsZS5wC4uefw6H5+6Vjq/PlOu47YAtn6Vg+/6vuY6gJk21p7Fh7QSvrSs/CAllKjJ3hAa2nREzzgDFKiJ3jA7a2fGT4tgDM5dOlZeMDfsPAAAAAAAAAAAAAAAAAAALiYBWyRdJeWiBpHAAAAAElFTkSuQmCC') no-repeat;padding:5px;padding-right:0;}.StatusView .bottom .content{float:left;position:relative;left:28px;}.StatusView .ReportAbuse{display:inline-block;float:right;}#GroupDescP{word-wrap:break-word;min-height:103px;}#GroupDescP a:hover{cursor:pointer;}.GroupsPeopleTabs_Container{display:block;height:30px;}.GroupsPeopleTabs_Container div{float:left;margin:0;}.GroupAdmin .StandardBox #searchbox{float:right;max-width:100%;}.GroupAdmin .StandardBox .RoleSetDropDownList{max-width:220px;}.settings-subsection{margin-bottom:5px;display:block;}.AdminFooterPager{clear:both;text-align:center;}.pager .item{float:left;margin:3px 2px;}.pager .pager.item{margin:0 2px;}.pager span.pager,a.pager{margin:0 2px;float:left;}.pager input.item{margin:1px 2px;}.form-label .inline{display:inline;}.AlliesAndEnemiesUpdatePanel{min-width:500px;}.right-text-box{text-align:left;padding-left:10px;}.deleteRoleSetButton{background:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAeCAYAAADzXER0AAAAnklEQVR4nO1T2wnAMAi0maYDZIiMnCEyQLdpvwpXc57kp1CokA+9hxrQ7BPRez8xLxnB1xEvGcHnrbWNihFgRoibmT0SNboXTp0jIhOGYrWzFEc7MgP62yjMDOTIWL+fNFg1/iOIo1Z9kp7g64iXjODzfQx+kggwI8TNgpNko3vh1DkiMmEoVjtLcbQjM6C/jcLMQI6M9ftJg1Xj9+MCoeGI51JiGH4AAAAASUVORK5CYII=') 0 -15px no-repeat;height:15px;width:15px;cursor:pointer;}.deleteRoleSetButtonDisabled{background:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAeCAYAAADzXER0AAAAnklEQVR4nO1T2wnAMAi0maYDZIiMnCEyQLdpvwpXc57kp1CokA+9hxrQ7BPRez8xLxnB1xEvGcHnrbWNihFgRoibmT0SNboXTp0jIhOGYrWzFEc7MgP62yjMDOTIWL+fNFg1/iOIo1Z9kp7g64iXjODzfQx+kggwI8TNgpNko3vh1DkiMmEoVjtLcbQjM6C/jcLMQI6M9ftJg1Xj9+MCoeGI51JiGH4AAAAASUVORK5CYII=')no-repeat;height:14px;width:15px;cursor:pointer;}.pagerbtns{background:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAABICAYAAADCvBSdAAAA90lEQVR4nNVVsQ3DMAyLinyWxVf0ipyRK3qFltzmTgUUl6KkDEXNLYAIOiZFL8tv8eo9GnlUSd+ED8khYgJR4wSgtoaEp0heYRj2FcAgRsKHv8d+3shSQMI+7Gf3iNw4QIqzNKjFWTq2QpaGYV8BDGIkfJgWZk9yJWDgG1fqJbKqV4Vytz5FosbAR0rXDAIpZk6aHWZPciVg4Gep1EtkVa8K5W49NokaAx8pXTMIpJg5aRKoav2Ni0jQB1XtHpGmFZHCeI9q4RvXWsu/ceOwq4AGITI+zAr7bynj7LdrXClL7HrX7CBUaK1J5DI8UjoaCGyZKOm24huEg4wNLe4jMgAAAABJRU5ErkJggg==') no-repeat;position:relative;top:4px;}.pagerbtns.previous{background-position:0 -24px;}a.pagerbtns.previous:hover{background-position:0 -36px;}span.pagerbtns.previous,a.pagerbtns.previous[disabled]{background-position:0 -60px;}.pagerbtns.next{background-position:0 0;}a.pagerbtns.next:hover{background-position:0 -12px;}span.pagerbtns.next,a.pagerbtns.next[disabled]{background-position:0 -48px;}#left-column .StandardBox{background:#efefef;border:1px solid #ccc;}.GroupPanelContainer .left-col{margin-right:10px;}#mid-column .StandardBox{border:1px solid #ccc;background:#efefef;}.GroupWallPostText{border:1px solid #A7A7A7;}.GroupWallPostBtn{top:34px;}.SearchBox input,.content .SearchKeyword{padding:2px;padding-left:10px;border:1px solid #A7A7A7;}#GroupItemContent .CatalogItemOuter{padding:4px 11px 32px 11px;}#WallPostBox{margin-left:14px;}#GroupItemPaneContent .SmallCatalogItemView{height:150px;}.CarouselPager{text-align:center;}.CarouselPager .arrow-prev,.CarouselPager .arrow-next{height:13px;width:36px;background:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAAAnCAYAAACsTw7IAAABI0lEQVR4nO2XwRGDMAwESbpwO9RCWdTidiiDvHiECWPuTtiazO3bGGktIzFNxpgHeUVttCzLvq5r2H7Ie9FnkDjf6Oa/OIJkglVBDwVdLws6S8ksialwSdCVjIyS2OsfcsX+GVpQq0oyVZHSPChBd5PPIEntrLAgNOmRkkaMHcYYYzoS9pUvpezbtnXvGqUUuEsicYZM0keQTLAq6KGg62VBZymZJTEVLgm6kpFREnv9/bPagBbUqpJMVaQ0D0rQ3eQzSFI7KywITXqkpBFjhzHGmI6EfeVrrfs8z927Rq0V7pJInCGT9BEkE6wKeijoelnQWUpmSUyFS4KuZGSUxF5//6w2oAW1qiRTFSnNgxJ0N/kMktTOCgtCkx4pacTYYcw3HxPBqC7KcRmqAAAAAElFTkSuQmCC');margin:5px 0;display:inline-block;}.CarouselPager .arrow-prev{background-position:left top;}.CarouselPager .arrow-next{background-position:right top;}.CarouselPager .arrow-prev:hover{background-position:left -13px;}.CarouselPager .arrow-next:hover{background-position:right -13px;}.CarouselPager .arrow-prev.disabled{background-position:left bottom;}.CarouselPager .arrow-next.disabled{background-position:right bottom;}#GroupsPeople_Pane .NameText{width:100px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}#GroupsPeoplePane_Clan .FooterPager{height:20px;}#GroupsPeoplePane_Clan .empty{height:113px;line-height:113px;text-align:center;}#GroupsPeoplePane_Clan .roblox-avatar-image{height:60px;width:60px;display:block;}#GroupsPeoplePane_Clan .GroupMember .avatar-status{z-index:1;}#GroupsPeoplePane_Clan .roblox-avatar-image img{border-radius:50%;}#GroupsPeoplePane_Clan .roblox-avatar-image .bc-overlay{display:none;}.ConfirmationModal .Message,.GenericModal .Message{padding:15px 0;margin:0;}#GroupPlaceAdminBox{width:700px;}#GroupPlacesContainer{position:relative;}.GroupPlace{display:inline-block;margin:5px;vertical-align:top;max-width:100px;float:left;}.GroupPlace .PlaceName{overflow:hidden;font:bold 12px arial;}.GroupPlace .PlayersOnline{font:11px Arial;color:#666;}.GroupPlace img{width:100px;}.dropdown-list{display:none;min-width:40px;}.info{font-style:italic;margin:10px 0;text-align:left;}.error{color:red;}.success{color:green;}#GiveOwnership.GroupAdminSubsection .form-label{display:inline;}#GiveOwnership.GroupAdminSubsection #ChangeOwnerTextBox{margin-left:0;}.AdminFooterPager li.pager-cur input{width:25px;}.AdminFooterPager li{display:inline-block;}.AdminFooterPager i{height:23px;}.AdminFooterPager a[disabled=disabled] i{cursor:not-allowed;}
+
+/* ~/CSS/Pages/Groups/Payouts.css */
+.modal-header .icon-close{background-position:0 -420px;background-size:40px auto;width:20px;height:20px;vertical-align:top;}#payouts .tickets{position:relative;top:-3px;}#payouts h3{text-transform:none;}#payouts .one-time{margin-bottom:24px;}#payouts .one-time .distribute-btn{margin-top:12px;}.recurring h3{margin-top:12px;}.recurring .error-msg{margin:12px 0;}.recurring .percentage{width:75px;margin:15.0px 5px;}#payout-form .PurchaseModalMessage,#update-distribution-form .PurchaseModalMessage{height:inherit;}#payout-form .PurchaseModalButtonContainer,#update-distribution-form .PurchaseModalButtonContainer{padding-bottom:12px;}#payout-form .PurchaseModalButtonContainer span:nth-of-type(1),#update-distribution-form .PurchaseModalButtonContainer span:nth-of-type(1){margin-right:12px;}#payout-form h3,#update-distribution-form h3{margin-bottom:6px;}#payout-form .filters,#update-distribution-form .filters{margin:12px 0 6px 0;}#payout-form .available-robux,#payout-form .available-tickets,#update-distribution-form .available-robux,#update-distribution-form .available-tickets{margin:0 0 12px 0;}.group-search-members{margin-bottom:12px;}.group-search-members .results{padding:12px 0;}.group-search-members .results .loading{height:55px;background:url('data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7') center no-repeat;height:100%;}.group-search-members .results .roblox-avatar-image{height:48px;width:48px;border:0 none;padding:0;vertical-align:bottom;border-radius:50%;background-color:#fff;position:relative;box-shadow:0 1px 4px 0 rgba(25,25,25,0.3);}.group-search-members .results .roblox-avatar-image:hover{-webkit-transition:box-shadow 200ms ease;-o-transition:box-shadow 200ms ease;transition:box-shadow 200ms ease;box-shadow:0 1px 6px 0 rgba(25,25,25,0.75);}.group-search-members .results .roblox-avatar-image.card-plain{border:1px solid #B8B8B8;box-shadow:none;}.group-search-members .results .roblox-avatar-image.card-plain:hover{box-shadow:none;}.group-search-members .results .roblox-avatar-image img:first-of-type{width:100%;border-radius:50%;}.group-search-members .results .roblox-avatar-image .bc-overlay{display:none;}.group-search-members input{height:17px;}.group-search-members span{position:relative;top:1px;}.PurchaseModal .entries{max-height:120px;}.entry{height:50px;padding:5px 0;}.entry .username{padding:15.0px 5px;width:100px;overflow:hidden;text-overflow:ellipsis;}.entry .roblox-avatar-image{height:48px;width:48px;border:0 none;padding:0;vertical-align:bottom;border-radius:50%;background-color:#fff;position:relative;box-shadow:0 1px 4px 0 rgba(25,25,25,0.3);}.entry .roblox-avatar-image:hover{-webkit-transition:box-shadow 200ms ease;-o-transition:box-shadow 200ms ease;transition:box-shadow 200ms ease;box-shadow:0 1px 6px 0 rgba(25,25,25,0.75);}.entry .roblox-avatar-image.card-plain{border:1px solid #B8B8B8;box-shadow:none;}.entry .roblox-avatar-image.card-plain:hover{box-shadow:none;}.entry .roblox-avatar-image img:first-of-type{width:100%;border-radius:50%;}.entry .roblox-avatar-image .bc-overlay{display:none;}.entry .remove{padding:14.0px 12px;}.entry div{float:left;}.entry .percentage input{width:75px;margin:15.0px 5px;text-align:right;}.template{display:none;}.remainder{margin:12px 0;}.remainder span{font-weight:bold;}.success-message{border:1px solid #02b757;background-color:#A3E2BD;padding:3px 10px;margin-bottom:10px;}#GroupsPeoplePane_Payouts .recurring{padding:12px;}

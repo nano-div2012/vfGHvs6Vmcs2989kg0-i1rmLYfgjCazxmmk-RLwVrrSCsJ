@@ -1,0 +1,206 @@
+/* Archived 2016/2017 Roblox Messages.css */
+.roblox-messages-container {
+    max-width: 970px;
+    margin: 0 auto;
+    padding: 12px 0 24px;
+}
+.roblox-messages-container > h1 {
+    margin: 0 0 12px 0;
+}
+.roblox-messages-container .rbx-tabs-horizontal #horizontal-tabs .rbx-tab {
+    width: 25%;
+}
+.roblox-messages-container .messages-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 0;
+}
+.roblox-messages-container .messages-nav-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.roblox-messages-container .messages-nav-actions .checkbox {
+    margin: 0 4px 0 12px;
+    display: inline-flex;
+    align-items: center;
+}
+.roblox-messages-container .messages-nav-pager {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.roblox-messages-container .messages-nav-pager .pager {
+    margin: 0;
+    float: none;
+}
+.messages {
+    background-color: #fff;
+    box-shadow: 0 1px 4px 0 rgba(25, 25, 25, 0.3);
+    border-radius: 3px;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.messages .messageDivider {
+    display: flex;
+    align-items: center;
+    padding: 10px 15px 10px 12px;
+    border-bottom: 1px solid #E3E3E3;
+    background-color: #F8F8F8;
+    color: #757575;
+    cursor: pointer;
+    position: relative;
+    transition: background-color 120ms ease;
+}
+.messages .messageDivider:last-child {
+    border-bottom: none;
+}
+.messages .messageDivider.unread {
+    background-color: #FFFFFF;
+    color: #191919;
+}
+.messages .messageDivider:hover {
+    box-shadow: 4px 0 0 0 #00A2FF inset;
+    background-color: #F2F9FF;
+}
+.messages .messageDivider .checkbox {
+    margin: 0 10px 0 0;
+    flex: 0 0 auto;
+}
+.messages .messageDivider .avatar {
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    margin-right: 12px;
+}
+.messages .messageDivider .avatar .avatar-card-image {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid #E3E3E3;
+    background-color: #D1D1D1;
+}
+.message-summary-content {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.message-summary-sender {
+    flex: 0 0 140px;
+    font-size: 14px;
+    font-weight: 400;
+    color: #191919;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.messages .messageDivider.unread .message-summary-sender {
+    font-weight: 600;
+}
+.message-summary-body {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 14px;
+    color: #757575;
+}
+.message-summary-content .subject {
+    color: #191919;
+    font-weight: 400;
+}
+.messages .messageDivider.unread .message-summary-body .subject,
+.messages .messageDivider.unread .message-summary-content .subject {
+    font-weight: 700;
+    color: #191919;
+}
+.message-summary-date {
+    flex: 0 0 auto;
+    font-size: 12px;
+    color: #757575;
+    white-space: nowrap;
+    text-align: right;
+}
+.roblox-message-body {
+    background-color: #fff;
+    box-shadow: 0 1px 4px 0 rgba(25, 25, 25, 0.3);
+    border-radius: 3px;
+    padding: 18px 20px;
+}
+.roblox-message-body .message-detail-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #E3E3E3;
+    margin-bottom: 14px;
+}
+.roblox-message-body .message-detail-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+.roblox-message-body .message-detail-header img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 1px solid #E3E3E3;
+    background: #D1D1D1;
+}
+.roblox-message-body .message-detail-subject {
+    font-size: 20px;
+    font-weight: 500;
+    color: #191919;
+    margin: 0 0 2px 0;
+}
+.roblox-message-body .message-detail-meta {
+    font-size: 13px;
+    color: #757575;
+}
+.roblox-message-body .message-detail-text {
+    font-size: 15px;
+    line-height: 1.55;
+    color: #191919;
+    white-space: pre-wrap;
+    padding: 8px 0 18px;
+    border-bottom: 1px solid #E3E3E3;
+}
+.message-reply {
+    margin-top: 14px;
+}
+.message-reply textarea {
+    width: 100%;
+    min-height: 96px;
+    border: 1px solid #B8B8B8;
+    border-radius: 3px;
+    padding: 8px 10px;
+    font-size: 14px;
+    color: #191919;
+    box-sizing: border-box;
+    margin-bottom: 8px;
+}
+@media (max-width: 767px) {
+    .message-summary-content {
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+    .message-summary-sender {
+        flex: 1 1 auto;
+    }
+    .message-summary-body {
+        flex: 0 0 100%;
+    }
+}
